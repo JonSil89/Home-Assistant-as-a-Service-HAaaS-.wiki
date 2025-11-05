@@ -1,5 +1,0 @@
-mermaid-demo/
-│
-├── README.md
-└── diagrams/
-    └── system-overview.mmd
