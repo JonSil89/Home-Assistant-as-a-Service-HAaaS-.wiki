@@ -52,6 +52,7 @@ graph TD
     subgraph ENTITIES ["G: Physical Infrastructure"]
         G_E[Entities: Lights, Climate, Sensors]
     end
+'''
 
     %% Flow logic
     A_FE & A_VA & A_AS --> E_EP
@@ -61,6 +62,7 @@ graph TD
     F_L & F_C --> G_E
     G_E -.->|State Update| D
     D -.->|LLM Response| B
+
 '''
 ---
 
