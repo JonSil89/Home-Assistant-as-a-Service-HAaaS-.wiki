@@ -23,7 +23,7 @@ graph LR
 
 HomeStack skaalautuu kuluttajasta julkiseen infrastruktuuriin ilman arkkitehtuurin vaihtamista.  
 
-
+'''
 graph TD
     subgraph UI_LAYER ["A: User Interface & Inputs"]
         A_FE[Frontend/Mobile App]
@@ -61,6 +61,7 @@ graph TD
     F_L & F_C --> G_E
     G_E -.->|State Update| D
     D -.->|LLM Response| B
+'''
 ---
 
 ### 2.3 Financial Outlook (3-year horizon)
