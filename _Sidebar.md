@@ -47,7 +47,7 @@ HomeStack skaalautuu kuluttajasta julkiseen infrastruktuuriin ilman arkkitehtuur
 
 
 
-```mermaid
+```Mermaid
 
 graph TD
 
