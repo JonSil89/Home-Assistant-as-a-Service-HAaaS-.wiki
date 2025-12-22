@@ -154,6 +154,7 @@ HomeStack │ ├── IaC (Ansible/Terraform) │ ├── Asennus ja konfigu
 **Jonne Silvennoinen**  
 IT-asiantuntija ja tekninen dokumentoija  
 Microsoft 365 / Azure / IaC / ITIL / automaatio / GDPR / sote-järjestelmäkehitys  
+
 [![Email](https://img.shields.io/badge/Email-jonne.silvennoinen89%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:jonne.silvennoinen89@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Jonne_Silvennoinen-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jonne-silvennoinen-0421aa266/)
 [![GitHub](https://img.shields.io/badge/GitHub-jonsil89-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/jonsil89)
