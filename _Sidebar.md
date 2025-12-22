@@ -25,7 +25,7 @@ Provisioning
 HomeStack skaalautuu kuluttajasta julkiseen infrastruktuuriin ilman arkkitehtuurin vaihtamista.  
 
 '''Mermaid
-graph LR
+graph LD
     subgraph 
 UI_LAYER ["A: User Interface & Inputs"]
         A_FE[Frontend/Mobile App]
