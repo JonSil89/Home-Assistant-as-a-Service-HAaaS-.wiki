@@ -26,7 +26,9 @@ HomeStack skaalautuu kuluttajasta julkiseen infrastruktuuriin ilman arkkitehtuur
 '''Mermaid
 graph LR
     subgraph Provisioning
-UI_LAYER ["A: User Interface & Inputs"]
+UI_LAYER
+ ["A: User Interface & Inputs"]
+end
         A_FE[Frontend/Mobile App]
         A_VA[Voice Assistant]
         A_AS[Automation Scheduler]
