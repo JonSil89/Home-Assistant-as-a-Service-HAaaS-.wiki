@@ -24,8 +24,10 @@ graph LR
 HomeStack skaalautuu kuluttajasta julkiseen infrastruktuuriin ilman arkkitehtuurin vaihtamista.  
 
 '''Mermaid
+
 graph TD
-    subgraph UI_LAYER ["A: User Interface & Inputs"]
+    subgraph 
+UI_LAYER ["A: User Interface & Inputs"]
         A_FE[Frontend/Mobile App]
         A_VA[Voice Assistant]
         A_AS[Automation Scheduler]
@@ -52,7 +54,7 @@ graph TD
     subgraph ENTITIES ["G: Physical Infrastructure"]
         G_E[Entities: Lights, Climate, Sensors]
     end
-
+'''
     %% Flow logic
     A_FE & A_VA & A_AS --> E_EP
     A_ASSIST --> B
