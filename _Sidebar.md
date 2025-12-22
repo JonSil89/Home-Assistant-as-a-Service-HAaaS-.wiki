@@ -97,7 +97,6 @@ graph LR
    
 
 
-```Mermaid
 
 graph TD
     %% UI Layer - User Interface & Inputs
