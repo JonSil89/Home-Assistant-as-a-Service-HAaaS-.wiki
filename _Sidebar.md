@@ -23,7 +23,7 @@ graph LR
 
 HomeStack skaalautuu kuluttajasta julkiseen infrastruktuuriin ilman arkkitehtuurin vaihtamista.  
 
-'''Mermaid
+```Mermaid
 graph LR
     %% UI Layer - User Interface & Inputs
     subgraph UI_LAYER ["A: User Interface & Inputs"]
