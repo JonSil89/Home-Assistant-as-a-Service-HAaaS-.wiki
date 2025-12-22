@@ -93,9 +93,8 @@ graph LR
     E_EP --> F_T & F_L & F_C & F_N
     F_L & F_C --> G_E
     G_E -.->|State Update| D
-    D -.->|LLM Response| B 
-
-   end
+    D -.->|LLM Response| B
+ 
 
 
 
