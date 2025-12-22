@@ -1,5 +1,5 @@
 
-```mermaid
+```Mermaid
 graph LR
     subgraph Provisioning
         A[Terraform/Ansible] --> B[Docker/Azure Container Apps]
