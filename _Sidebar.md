@@ -5,65 +5,42 @@ HomeStack skaalautuu kuluttajasta julkiseen infrastruktuuriin ilman arkkitehtuur
 
 
 graph TD
-    subgraph KÄYTTÖLIITTYMÄ / SYÖTE["A: Käyttäjä / UI-syöte (Esimerkki Payloads)"]
-        A_FE[Frontend/Mobile App: POST /api/tools/light_control]
-        A_VA[Voice Assistant: Intent Mapping -> POST /api/tools/climate_control]
-        A_AS[Automation Scheduler: POST /api/tools/scene]
-        A_TP[Third-party: POST /api/custom/bridge]
-        A_ASSIST[Assist API: POST /api/assist (Prompt + Tools Metadata)]
+    subgraph UI_LAYER ["A: User Interface & Inputs"]
+        A_FE[Frontend/Mobile App]
+        A_VA[Voice Assistant]
+        A_AS[Automation Scheduler]
+        A_ASSIST[Assist API - Prompt + Tools]
     end
 
-    subgraph LLM["🤖 Large Language Model (B, C, D)"]
-        B["B: LLM vastaanottaa (Prompt + Tools + Konteksti)"]
-        C["C: Päätöksenteko (Työkalun valinta, parametrit, turvatarkistukset)"]
-        D["D: Suorita työkalukutsu (Formatoidaan API-pyynnöksi)"]
+    subgraph LLM_CORE ["🤖 AI Engine (Decision Logic)"]
+        B["B: Receive Context & Tools"]
+        C["C: Decision Making & Safety Checks"]
+        D["D: Execute Tool Call"]
     end
 
-    subgraph HA_API["E: Home Assistant Assist/Custom API"]
-        E_EP[HTTP/WebSocket-rajapinta]
+    subgraph HA_API ["E: Home Assistant API Layer"]
+        E_EP[HTTP/WebSocket Interface]
     end
 
-    subgraph TYÖKALUT["F: Toiminnalliset Työkalut / Endpointit"]
-        F_T[TimeTool (GET /api/tools/time)]
-        F_L[LightControl (POST /api/tools/light_control)]
-        F_C[ClimateControl (POST /api/tools/climate_control)]
-        F_N[NotificationTool (POST /api/tools/notify)]
-        F_S[SceneTool (POST /api/tools/scene)]
+    subgraph TOOLS ["F: Functional Tools / Endpoints"]
+        F_T[TimeTool]
+        F_L[LightControl]
+        F_C[ClimateControl]
+        F_N[NotificationTool]
     end
 
-    subgraph ENTITEETIT["G: Entiteetit, Tilat, Palvelut"]
-        G_E[Entities: light.kitchen, climate.living_room]
+    subgraph ENTITIES ["G: Physical Infrastructure"]
+        G_E[Entities: Lights, Climate, Sensors]
     end
 
-    A_FE --> E_EP
-    A_VA --> E_EP
-    A_AS --> E_EP
-    A_TP --> E_EP
+    %% Flow logic
+    A_FE & A_VA & A_AS --> E_EP
     A_ASSIST --> B
-    
-    B --> C
-    C --> D
-    D --> E_EP
-    
-    E_EP --> F_T
-    E_EP --> F_L
-    E_EP --> F_C
-    E_EP --> F_N
-    E_EP --> F_S
-    
-    F_L --> G_E
-    F_C --> G_E
-    
-    G_E --> F_L[Tilan päivitys takaisin työkaluun]
-    F_S --> G_E[Tilan päivitys takaisin työkaluun]
-    
-    F_T --> D[Työkalun vastaus]
-    F_L --> D
-    F_C --> D
-    F_N --> D
-    F_S --> D
-    
-    D --> B[LLM saa vastauksen ja jatkaa keskustelua]
+    B --> C --> D --> E_EP
+    E_EP --> F_T & F_L & F_C & F_N
+    F_L & F_C --> G_E
+    G_E -.->|State Update| D
+    D -.->|LLM Response| B
 ---
 
 ### 2.3 Financial Outlook (3-year horizon)
