@@ -1,5 +1,25 @@
 
-<img width="1204" height="806" alt="image" src="https://github.com/user-attachments/assets/769300ac-e878-4a81-b914-37d4c24ecef6" />
+```mermaid
+graph LR
+    subgraph Provisioning
+        A[Terraform/Ansible] --> B[Docker/Azure Container Apps]
+    end
+
+    subgraph Core_Service
+        B --> C{Home Assistant Core}
+        C --> D[(InfluxDB / MariaDB)]
+    end
+
+    subgraph Management
+        E[GitLab CI/CD] -->|Continuous Update| C
+        F[Prometheus/Grafana] -->|Telemetria| C
+    end
+
+    subgraph Secure_Access
+        G[Cloudflare Tunnel] --> C
+        C --> H[Mobile App / Dashboard]
+    end
+```
 
 HomeStack skaalautuu kuluttajasta julkiseen infrastruktuuriin ilman arkkitehtuurin vaihtamista.  
 
