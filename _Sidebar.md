@@ -1,7 +1,8 @@
 
 ```mermaid
 graph LR
-    subgraph Provisioning
+    subgraph 
+Provisioning
         A[Terraform/Ansible] --> B[Docker/Azure Container Apps]
     end
 
@@ -24,8 +25,7 @@ graph LR
 HomeStack skaalautuu kuluttajasta julkiseen infrastruktuuriin ilman arkkitehtuurin vaihtamista.  
 
 '''Mermaid
-
-graph TD
+graph LR
     subgraph 
 UI_LAYER ["A: User Interface & Inputs"]
         A_FE[Frontend/Mobile App]
